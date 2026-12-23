@@ -1,0 +1,665 @@
+/* =========================================================
+   CHEMISTRY HUB – ADMIN DASHBOARD STYLES
+   ========================================================= */
+
+/* ---------- 1. Colors and basics ---------- */
+:root {
+  --navy: #0B2A5B;
+  --blue: #1457C7;
+  --yellow: #FFD60A;
+  --bg: #F2F6FC;
+  --line: #DCE4F0;
+  --muted: #44546F;
+  --green: #15803D;
+  --red: #B91C1C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 2. Buttons ---------- */
+.btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font: 600 15px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0F46A3;
+}
+
+.btn-ghost {
+  background: #fff;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-danger {
+  background: #fff;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: 600 13px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  background: var(--bg);
+}
+
+.btn-small.danger {
+  color: var(--red);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* ---------- 3. Login screen ---------- */
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(100deg, #0B3A9A 0%, #0B4FC4 55%, #2D7FE6 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-card h1 {
+  font: 700 32px "Space Grotesk", sans-serif;
+  color: var(--blue);
+}
+
+.login-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.login-card small {
+  color: var(--muted);
+}
+
+.error {
+  min-height: 20px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+
+/* ---------- 4. Layout ---------- */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 28px 32px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* ---------- 5. Sidebar ---------- */
+.sidebar {
+  width: 260px;
+  flex: none;
+  background: var(--navy);
+  color: #fff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand b {
+  font: 700 24px "Space Grotesk", sans-serif;
+}
+
+.sidebar-brand span {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.menu,
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.menu-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: 500 16px Inter, sans-serif;
+  text-align: left;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-item.active {
+  background: var(--blue);
+  font-weight: 700;
+}
+
+.badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- 6. Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 72px;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar h1 {
+  flex: 1;
+  font: 700 26px "Space Grotesk", sans-serif;
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- 7. Panels and stats ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h2 {
+  font-size: 20px;
+}
+
+.panel.narrow {
+  max-width: 720px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font: 700 36px "Space Grotesk", sans-serif;
+}
+
+.note {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #FFF8D6;
+  color: #5B4A00;
+  font-size: 14px;
+}
+
+
+/* ---------- 8. Bar chart ---------- */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+}
+
+.bar-value {
+  text-align: right;
+  font-weight: 700;
+}
+
+
+/* ---------- 9. Lists ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.list li:first-child {
+  border-top: 0;
+}
+
+.list-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list-main small {
+  color: var(--muted);
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.unread {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.msg-item {
+  align-items: flex-start;
+}
+
+.msg-item .list-main {
+  flex: 1;
+}
+
+.msg-item p {
+  margin: 4px 0 0;
+}
+
+.empty {
+  padding: 24px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* ---------- 10. Table ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar input {
+  flex: 1 1 220px;
+}
+
+.table-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 14px 16px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E4EEFC;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ---------- 11. Forms ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #B9C6DA;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font: 400 15px Inter, sans-serif;
+}
+
+textarea {
+  width: 100%;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+}
+
+.inline-form input {
+  flex: 1;
+}
+
+.drop {
+  position: relative;
+  padding: 32px;
+  border: 2px dashed var(--blue);
+  border-radius: 14px;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop.over {
+  background: #E4EEFC;
+}
+
+.drop small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+
+/* ---------- 12. Dialogs and toast ---------- */
+dialog {
+  width: 92%;
+  max-width: 560px;
+  padding: 28px;
+  border: 0;
+  border-radius: 16px;
+}
+
+dialog::backdrop {
+  background: rgba(11, 42, 91, 0.55);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ---------- 13. Phone and tablet screens ---------- */
+@media (max-width: 900px) {
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar,
+  .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #userName {
+    display: none;
+  }
+
+  .bar-row {
+    grid-template-columns: 100px 1fr 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .sidebar {
+    transition: none;
+  }
+}

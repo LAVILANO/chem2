@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents – Chemistry Hub</title>
+  <meta name="description" content="All chemistry books, notes, past papers and lab manuals.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="documents">
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">Learn • Explore • Excel</div>
+      <div class="topbar-right">
+        <a href="index.html#contact">Contact Us</a>
+        <a href="index.html#how">Help</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ HEADER AND MENU ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="brand" href="index.html" aria-label="Chemistry Hub home">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1457C7" stroke-width="1.4" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="10" ry="4"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+          <circle cx="12" cy="12" r="1.6" fill="#F59E0B" stroke="none"/>
+        </svg>
+        <span>
+          <b>Chemistry Hub</b>
+          <i>Knowledge for a Better Future</i>
+        </span>
+      </a>
+
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <!-- <li><a class="active" href="documents.html">Chemistry Books</a></li> -->
+          <li><a class="active" href="documents.html">Documents</a></li>
+          <li><a href="index.html#how">Resources</a></li>
+          <li><a href="index.html#teacher">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============ PAGE TITLE ============ -->
+    <section class="page-banner">
+      <div class="wrap">
+        <h1>Documents</h1>
+        <p>All chemistry books, notes, past papers and lab manuals in one place.</p>
+      </div>
+    </section>
+
+
+    <!-- ============ CATEGORIES + ALL DOCUMENTS ============ -->
+    <div class="wrap library" id="library">
+
+      <aside class="categories" aria-label="Categories">
+        <h2>Categories</h2>
+        <div id="catList"></div>
+      </aside>
+
+      <div class="results">
+
+        <div class="doc-toolbar">
+          <label for="q" class="hidden-label">Search documents</label>
+          <input id="q" type="search" placeholder="Search books and notes">
+
+          <label for="sortBy" class="hidden-label">Sort</label>
+          <select id="sortBy">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+
+        <p class="count" id="count"></p>
+
+        <div class="grid" id="grid" aria-live="polite"></div>
+
+        <div class="view-all">
+          <button class="btn-blue" id="moreBtn" type="button" hidden>Show more</button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-logo">
+        <b>Chemistry Hub</b>
+        <i>Study Smart, Achieve More</i>
+      </div>
+      <span>© 2026 Chemistry Hub. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

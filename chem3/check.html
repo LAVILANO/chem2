@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chemistry Hub check</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; }
+    .ok  { color: #15803D; font-weight: bold; }
+    .bad { color: #B91C1C; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Website check</h1>
+  <div id="result">Checking...</div>
+
+  <script>
+    function show(html) {
+      document.getElementById("result").innerHTML = html;
+    }
+
+    var tag = document.createElement("script");
+    tag.src = "data.js";
+
+    tag.onerror = function () {
+      show('<p class="bad">data.js was NOT found.</p>' +
+           '<p>Put data.js in the same folder as check.html and index.html. ' +
+           'The name must be exactly data.js.</p>');
+    };
+
+    tag.onload = function () {
+      var d = window.CHEMHUB_DATA;
+
+      if (!d) {
+        show('<p class="bad">data.js loaded but it is not the right file.</p>' +
+             '<p>Download it again from the dashboard: Settings, then Download data.js.</p>');
+        return;
+      }
+
+      var books = d.resources || [];
+
+      if (books.length === 0) {
+        show('<p class="bad">data.js is found, but it has 0 books.</p>' +
+             '<p>Add your books in the dashboard, then download data.js again.</p>');
+        return;
+      }
+
+      var list = books.map(function (b) { return "<li>" + b.title + "</li>"; }).join("");
+      show('<p class="ok">data.js is fine. It has ' + books.length + ' books:</p><ul>' + list + '</ul>' +
+           '<p>If these do not show on the website, the problem is in index.html or script.js. Go to Step 2.</p>');
+    };
+
+    document.body.appendChild(tag);
+  </script>
+</body>
+</html>

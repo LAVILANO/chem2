@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard – Chemistry Hub</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <section class="login" id="loginView">
+    <form class="login-card" id="loginForm">
+      <h1>Chemistry Hub</h1>
+      <p>Teacher admin login</p>
+
+      <label>Password
+        <input type="password" id="password" required autocomplete="current-password">
+      </label>
+
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <div class="error" id="loginError" role="alert"></div>
+      <small>Demo password: <b>chem123</b>. Change it in Settings.</small>
+    </form>
+  </section>
+
+
+  <!-- ============ DASHBOARD ============ -->
+  <div class="app" id="appView" hidden>
+
+    <!-- Sidebar menu -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <b>Chemistry Hub</b>
+        <span>Admin</span>
+      </div>
+
+      <nav class="menu" id="menu" aria-label="Admin menu">
+        <button class="menu-item active" data-page="overview">Overview</button>
+        <button class="menu-item" data-page="resources">Resources</button>
+        <button class="menu-item" data-page="upload">Upload</button>
+        <button class="menu-item" data-page="categories">Categories</button>
+        <button class="menu-item" data-page="messages">Messages <span class="badge" id="msgBadge" hidden>0</span></button>
+        <button class="menu-item" data-page="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="menu-item" href="/index.html" target="_blank">View website</a>
+        <button class="menu-item" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+
+    <div class="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="user-chip">
+          <span class="avatar" id="avatar">T</span>
+          <span id="userName">Teacher</span>
+        </div>
+      </header>
+
+      <div class="content">
+
+
+        <!-- ===== PAGE: OVERVIEW ===== -->
+        <section class="page" id="page-overview">
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Total resources</span>
+              <b class="stat-value" id="statResources">0</b>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Total downloads</span>
+              <b class="stat-value" id="statDownloads">0</b>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Categories</span>
+              <b class="stat-value" id="statCategories">0</b>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Unread messages</span>
+              <b class="stat-value" id="statMessages">0</b>
+            </div>
+          </div>
+
+          <div class="two-col">
+
+            <div class="panel">
+              <h2>Downloads by category</h2>
+              <div class="bars" id="chart"></div>
+            </div>
+
+            <div class="panel">
+              <h2>Recent uploads</h2>
+              <ul class="list" id="recentList"></ul>
+            </div>
+
+          </div>
+
+         
+
+        </section>
+
+
+        <!-- ===== PAGE: RESOURCES ===== -->
+        <section class="page" id="page-resources" hidden>
+
+          <div class="toolbar">
+            <input type="search" id="resSearch" placeholder="Search resources">
+
+            <select id="resCat" aria-label="Filter by category"></select>
+
+            <select id="resSort" aria-label="Sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="title">Title A–Z</option>
+              <option value="downloads">Most downloaded</option>
+            </select>
+
+            <button class="btn btn-primary" data-goto="upload">+ Upload</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Downloads</th>
+                    <th>Added</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="resTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ===== PAGE: UPLOAD ===== -->
+        <section class="page" id="page-upload" hidden>
+
+          <div class="panel narrow">
+            <h2>Add a new resource</h2>
+
+            <form class="form" id="uploadForm">
+
+              <label class="drop" id="drop">
+                <span id="dropText">Drag a file here or click to choose</span>
+                <small>PDF, Word, PowerPoint or text files</small>
+                <input type="file" id="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt">
+              </label>
+
+              <label>Title
+                <input id="upTitle" required placeholder="e.g. Organic Chemistry Notes">
+              </label>
+
+              <label>Category
+                <select id="upCat" required></select>
+              </label>
+
+              <button class="btn btn-primary" type="submit">Add resource</button>
+            </form>
+
+            <p class="note">
+              After adding, copy the real file into the <b>files</b> folder of your website
+              with the same file name. Then use <b>Settings → Copy website code</b>
+              to update the public site.
+            </p>
+          </div>
+
+        </section>
+
+
+        <!-- ===== PAGE: CATEGORIES ===== -->
+        <section class="page" id="page-categories" hidden>
+
+          <div class="panel narrow">
+            <h2>Categories</h2>
+
+            <form class="inline-form" id="catForm">
+              <input id="catName" required placeholder="New category name">
+              <button class="btn btn-primary" type="submit">Add</button>
+            </form>
+
+            <ul class="list" id="catList"></ul>
+          </div>
+
+        </section>
+
+
+
+        <!-- ===== PAGE: SETTINGS ===== -->
+        <section class="page" id="page-settings" hidden>
+
+          <div class="two-col">
+
+            <div class="panel">
+              <h2>Teacher profile</h2>
+
+              <form class="form" id="profileForm">
+                <label>Full name
+                  <input id="pfName" placeholder="[TEACHER NAME]">
+                </label>
+                <label>School
+                  <input id="pfSchool" placeholder="[SCHOOL NAME]">
+                </label>
+                <label>Email
+                  <input id="pfEmail" type="email" placeholder="[TEACHER EMAIL]">
+                </label>
+                <label>Phone / WhatsApp
+                  <input id="pfPhone" placeholder="[PHONE NUMBER]">
+                </label>
+                <label>Office hours
+                  <input id="pfHours" placeholder="[DAYS & TIMES]">
+                </label>
+                <button class="btn btn-primary" type="submit">Save profile</button>
+              </form>
+            </div>
+
+            <div class="stack">
+
+              <div class="panel">
+                <h2>Change password</h2>
+
+                <form class="form" id="passForm">
+                  <label>Current password
+                    <input type="password" id="oldPass" required>
+                  </label>
+                  <label>New password (at least 6 characters)
+                    <input type="password" id="newPass" minlength="6" required>
+                  </label>
+                  <button class="btn btn-primary" type="submit">Update password</button>
+                </form>
+              </div>
+
+              <div class="panel">
+                <h2>Data tools</h2>
+
+                <div class="btn-row">
+                <button class="btn btn-primary" id="publishBtn">Download data.js</button>
+<button class="btn btn-ghost" id="exportBtn">Show code to copy</button>
+                  <button class="btn btn-danger" id="clearBtn">Delete all data</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ EDIT DIALOG ============ -->
+  <dialog id="editDialog">
+    <form class="form" id="editForm" method="dialog">
+      <h2>Edit resource</h2>
+
+      <label>Title
+        <input id="edTitle" required>
+      </label>
+
+      <label>Category
+        <select id="edCat" required></select>
+      </label>
+
+      <label>File path
+        <input id="edFile" required>
+      </label>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Save changes</button>
+        <button class="btn btn-ghost" type="button" id="edCancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <!-- ============ EXPORT DIALOG ============ -->
+  <dialog id="exportDialog">
+    <div class="form">
+      <h2>Website code</h2>
+      <p class="note">
+        Copy this and replace the matching lines at the top of
+        <b>script.js</b> (the <b>CATEGORIES</b> and <b>resources</b> lists).
+      </p>
+
+      <textarea id="exportText" readonly rows="14"></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copyBtn">Copy</button>
+        <button class="btn btn-ghost" id="exportClose">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
+</body>
+</html>

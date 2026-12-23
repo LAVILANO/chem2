@@ -1,0 +1,1141 @@
+/* =========================================================
+   CHEMISTRY HUB – STYLES
+   ========================================================= */
+
+/* ---------- 1. Colors and basics ---------- */
+:root {
+  --navy: #0B2A5B;
+  --blue: #1457C7;
+  --sky: #2D7FE6;
+  --yellow: #FFD60A;
+  --bg: #F2F6FC;
+  --line: #DCE4F0;
+  --muted: #44546F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.hidden-label {
+  position: absolute;
+  left: -9999px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 2. Top bar ---------- */
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 500;
+}
+
+.topbar-inner {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 24px;
+}
+
+.topbar-right a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+
+/* ---------- 3. Header and menu ---------- */
+.site-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.brand b {
+  display: block;
+  font: 700 36px/1 "Space Grotesk", sans-serif;
+  color: var(--blue);
+}
+
+.brand i {
+  display: block;
+  margin-top: 4px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: var(--bg);
+}
+
+nav a.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+
+/* ---------- 4. Hero (fills the first screen) ---------- */
+.hero {
+  /* Screen height minus the top bar (48px) and header (80px) */
+  min-height: calc(100vh - 128px);
+  min-height: calc(100svh - 128px);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(100deg, #0B3A9A 0%, #0B4FC4 55%, var(--sky) 100%);
+  color: #fff;
+}
+
+.hero-inner {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.hero-text {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero h1 {
+  font: 700 clamp(44px, 7vw, 84px) / 1.05 "Space Grotesk", sans-serif;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+.hero p {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 24px);
+  max-width: 540px;
+}
+
+.hero-art {
+  flex: 1 1 420px;
+}
+
+.hero-art svg {
+  width: 100%;
+  height: auto;
+  max-width: 820px;
+}
+
+.btn-yellow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.btn-yellow:hover {
+  filter: brightness(0.95);
+}
+
+/* ---------- 5. Features strip ---------- */
+.features {
+  margin-top: -28px;
+  position: relative;
+}
+
+.features-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(11, 42, 91, 0.12);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.feature {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.feature-icon.blue   { background: #E4EEFC; }
+.feature-icon.green  { background: #E3F5E9; }
+.feature-icon.purple { background: #F0E6FA; }
+
+
+/* ---------- 6. Categories and resource cards ---------- */
+.library {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.categories {
+  flex: none;
+  width: 272px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.categories h2 {
+  background: var(--navy);
+  color: #fff;
+  font-size: 20px;
+  min-height: 56px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.categories button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  font: 500 16px Inter, sans-serif;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: var(--bg);
+}
+
+.categories button[aria-pressed="true"] {
+  background: #E4EEFC;
+  font-weight: 700;
+}
+
+.results {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 30px;
+  border-left: 5px solid var(--blue);
+  padding-left: 14px;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  min-height: 48px;
+  width: 260px;
+  max-width: 100%;
+  padding: 0 14px;
+  border: 1px solid #B9C6DA;
+  border-radius: 10px;
+  font: 400 16px Inter, sans-serif;
+}
+
+.btn-outline {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--blue);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  font: 600 16px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-top {
+  display: flex;
+  gap: 14px;
+}
+
+.cover {
+  width: 96px;
+  height: 132px;
+  flex: none;
+  border-radius: 6px;
+  color: #fff;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cover small {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.btn-blue {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font: 600 15px Inter, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-blue:hover {
+  background: #0F46A3;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1px dashed #B9C6DA;
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. Section blocks ---------- */
+.block {
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+.block .section-title {
+  margin-bottom: 24px;
+}
+
+
+/* ---------- 8. Teacher profile ---------- */
+.teacher-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.teacher-side {
+  flex: none;
+  width: 280px;
+  max-width: 100%;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: #DCE8FA;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.teacher-name {
+  margin-top: 16px;
+  font: 700 24px "Space Grotesk", sans-serif;
+  color: rgb(29, 228, 158);
+}
+
+.teacher-role {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.teacher-school {
+  color: var(--muted);
+}
+
+.teacher-info {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.teacher-info h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.teacher-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.fact {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.fact dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+
+/* ---------- 9. How it works ---------- */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.step {
+  flex: 1 1 260px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.step span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--yellow);
+  font: 800 20px Inter, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.step h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ---------- 10. Forms and panels ---------- */
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.panel.dark {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  padding: 48px;
+  gap: 40px;
+}
+
+.panel-intro {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.panel-intro h2 {
+  font: 700 34px "Space Grotesk", sans-serif;
+}
+
+.panel-intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.panel.dark .panel-intro p {
+  color: #C9D8F0;
+}
+
+.form {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #B9C6DA;
+  border-radius: 8px;
+  font: 400 15px Inter, sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+.form textarea {
+  min-height: 110px;
+}
+
+.drop {
+  position: relative;
+  border: 2px dashed var(--yellow);
+  border-radius: 14px;
+  padding: 28px;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop.over {
+  background: rgba(255, 214, 10, 0.12);
+}
+
+.drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.btn-yellow-b {
+  min-height: 52px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--navy);
+  font: 700 17px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.msg {
+  min-height: 22px;
+  font-weight: 600;
+}
+
+.panel:not(.dark) .msg {
+  color: #0F766E;
+}
+
+
+/* ---------- 11. Footer ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* FOOTER */
+.footer {
+    position: relative;
+    background: linear-gradient(
+        120deg,
+        #063d91,
+        #001e58,
+        #052b75
+    );
+    color: white;
+    overflow: hidden;
+    padding-top: 100px;
+}
+
+/* TOP WAVES */
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background:
+        radial-gradient(
+            ellipse at 15% 100%,
+            #087ce9 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 85% 0%,
+            #087ce9 0%,
+            transparent 65%
+        );
+    opacity: 0.9;
+}
+
+/* MAIN CONTAINER */
+.footer-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1.2fr 1fr 1.2fr;
+    align-items: center;
+    gap: 25px;
+    padding: 35px 30px;
+    max-width: 1700px;
+    margin: auto;
+}
+
+/* BRAND */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-right: 3px solid white;
+    padding-right: 20px;
+}
+
+.brand-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    min-width: 110px;
+}
+
+.brand-icon .fa-book-open {
+    font-size: 45px;
+    margin-top: -12px;
+}
+
+.brand-text h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 2vw, 38px);
+    white-space: nowrap;
+}
+
+.brand-text p {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* FOOTER COLUMNS */
+.footer-column {
+    min-height: 175px;
+    border-right: 3px solid white;
+    padding: 0 18px;
+}
+
+.footer-column h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.underline {
+    width: 90px;
+    height: 6px;
+    background: #00aaff;
+    margin-bottom: 20px;
+}
+
+/* LINKS */
+.footer-column a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-column a i {
+    width: 30px;
+    font-size: 21px;
+}
+
+.footer-column a:hover {
+    color: #ffdf00;
+    transform: translateX(5px);
+}
+
+/* CONTACT */
+.contact p {
+    font-size: 18px;
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+
+.contact p i {
+    width: 35px;
+    font-size: 24px;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.social-icons a {
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    color: white;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-7px);
+}
+
+.youtube {
+    background: #ff1717;
+}
+
+.facebook {
+    background: #0866ff;
+}
+
+.twitter {
+    background: #111;
+}
+
+.linkedin {
+    background: #0879c9;
+}
+
+/* SLOGAN */
+.footer-slogan {
+    text-align: center;
+    padding: 15px;
+}
+
+.footer-slogan h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.yellow-line {
+    width: 90%;
+    height: 6px;
+    border-top: 6px solid #ffdc00;
+    border-radius: 50%;
+    transform: rotate(-5deg);
+    margin: 20px auto;
+}
+
+/* COPYRIGHT */
+.copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 25px;
+    background: #07347f;
+}
+
+.copyright span {
+    flex: 1;
+    height: 3px;
+    background: white;
+}
+
+.copyright p {
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-brand,
+    .footer-column {
+        border-right: none;
+        border-bottom: 1px solid #ffffff50;
+        padding: 20px;
+    }
+
+    .footer-slogan {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 600px) {
+    .footer {
+        padding-top: 70px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .footer-brand {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .footer-column {
+        min-height: auto;
+        padding: 20px 10px;
+    }
+
+    .footer-column h2 {
+        font-size: 23px;
+    }
+
+    .brand-text h1 {
+        font-size: 27px;
+    }
+
+    .brand-icon {
+        font-size: 50px;
+    }
+
+    .footer-slogan {
+        grid-column: auto;
+    }
+
+    .footer-slogan h2 {
+        font-size: 21px;
+    }
+
+    .copyright {
+        gap: 10px;
+        padding: 20px 10px;
+    }
+
+    .copyright p {
+        font-size: 13px;
+    }
+
+    .contact p {
+        white-space: normal;
+        font-size: 15px;
+    }
+}
+
+
+/* ---------- 12. Phone screens ---------- */
+@media (max-width: 720px) {
+  .wrap {
+    padding: 0 20px;
+  }
+  .topbar-left {
+    display: none;
+  }
+  .brand b {
+    font-size: 28px;
+  }
+  nav a {
+    padding: 0 12px;
+  }
+  .categories {
+    width: 100%;
+  }
+  .panel.dark {
+    padding: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Preview note (teacher only) ---------- */
+.preview-banner {
+  padding: 10px 20px;
+  background: #FFF8D6;
+  color: #5B4A00;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Card buttons ---------- */
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-download {
+  background: #fff;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.btn-download:hover {
+  background: #E4EEFC;
+}
+
+/* ---------- Hidden elements ---------- */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- Home page categories are links ---------- */
+.categories a {
+  min-height: 48px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.categories a:hover {
+  background: var(--bg);
+}
+
+
+/* ---------- "View all" button ---------- */
+.view-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.view-all .btn-blue {
+  padding: 0 32px;
+}
+
+
+/* ---------- Documents page ---------- */
+.page-banner {
+  background: linear-gradient(100deg, #0B3A9A 0%, #0B4FC4 55%, var(--sky) 100%);
+  color: #fff;
+  padding: 48px 0;
+}
+
+.page-banner h1 {
+  font: 700 clamp(36px, 5vw, 56px) / 1.1 "Space Grotesk", sans-serif;
+}
+
+.page-banner p {
+  margin: 12px 0 0;
+  font-size: 20px;
+}
+
+.doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.doc-toolbar input,
+.doc-toolbar select {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #B9C6DA;
+  border-radius: 10px;
+  background: #fff;
+  font: 400 16px Inter, sans-serif;
+}
+
+.doc-toolbar input {
+  flex: 1 1 240px;
+}
+
+.count {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
